@@ -40,7 +40,7 @@ const FEATURES = [
     icon: Network,
     title: 'One-Click Auto-Layout',
     description:
-      'Powered by @dagrejs/dagre with Top-to-Bottom and Left-to-Right directions, spacing presets, cycle handling, and single-step undo.',
+      'Automatically organize nodes Top-to-Bottom or Left-to-Right with spacing presets, clean cycle handling, and single-step undo.',
   },
   {
     icon: Download,
@@ -66,17 +66,6 @@ const FEATURES = [
     description:
       'Start diagramming instantly with zero signup. Workflows persist safely in browser storage with versioned JSON import and export.',
   },
-];
-
-const TECH_HIGHLIGHTS = [
-  { name: 'React 19', role: 'Component UI runtime' },
-  { name: 'TypeScript', role: 'Strict end-to-end types' },
-  { name: '@xyflow/react', role: 'Interactive graph canvas' },
-  { name: 'Zustand', role: 'Atomic state & history' },
-  { name: 'Tailwind CSS v4', role: 'Design tokens & themes' },
-  { name: '@dagrejs/dagre', role: 'Lazy-loaded graph layout' },
-  { name: 'Vite 8', role: 'Fast build & code-splitting' },
-  { name: 'Supabase', role: 'Auth & PostgreSQL RLS schema' },
 ];
 
 export function LandingPage() {
@@ -148,9 +137,6 @@ export function LandingPage() {
             </a>
             <a href="#templates" className="transition-colors hover:text-ink">
               Templates
-            </a>
-            <a href="#stack" className="transition-colors hover:text-ink">
-              Technology
             </a>
           </nav>
 
@@ -326,8 +312,8 @@ export function LandingPage() {
             Everything you need to diagram clearly
           </h2>
           <p className="mt-2.5 text-sm text-ink-muted">
-            Built with clean architecture, predictable state management, and
-            honest local-first tooling.
+            Everything you need to map processes, evaluate decisions, and share
+            polished diagrams.
           </p>
         </div>
 
@@ -422,33 +408,45 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Technology Highlights */}
-      <section
-        id="stack"
-        className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20"
-      >
-        <div className="mx-auto max-w-xl text-center">
-          <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            Built with modern frontend tooling
-          </h2>
-          <p className="mt-2 text-sm text-ink-muted">
-            Lean dependencies, code-split lazy bundles, automated unit tests,
-            and PostgreSQL Row Level Security ready for cloud sync.
-          </p>
-        </div>
-
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {TECH_HIGHLIGHTS.map((item) => (
-            <div
-              key={item.name}
-              className="rounded-xl border border-line bg-surface-elevated px-4 py-3.5"
-            >
-              <div className="text-sm font-semibold text-ink">{item.name}</div>
-              <div className="mt-0.5 text-[11px] text-ink-subtle">
-                {item.role}
-              </div>
+      {/* Call to Action */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-surface-elevated px-6 py-14 text-center shadow-sm sm:px-12 sm:py-16">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-40"
+            style={{
+              backgroundImage: `radial-gradient(var(--fc-grid-dot) 1.25px, transparent 1.25px)`,
+              backgroundSize: '22px 22px',
+            }}
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto max-w-2xl">
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-4xl">
+              Turn your ideas into clear workflows.
+            </h2>
+            <p className="mt-3.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+              Design, organize and visualize your processes with an intuitive
+              workspace that keeps your ideas connected.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to={user ? '/dashboard' : '/register'}
+                className="fc-focus-ring inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-hover"
+              >
+                Get Started
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/demo"
+                className="fc-focus-ring inline-flex h-10 items-center gap-2 rounded-xl border border-line-strong bg-surface px-6 text-sm font-semibold text-ink shadow-xs transition-colors hover:bg-surface-muted"
+              >
+                <Play
+                  className="h-3.5 w-3.5 fill-current text-brand"
+                  aria-hidden="true"
+                />
+                Try Free Demo
+              </Link>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
