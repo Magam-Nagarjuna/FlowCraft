@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+@import '@xyflow/react/dist/style.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand: #4f46e5;
+  --color-brand-hover: #4338ca;
+  --color-surface: var(--fc-surface);
+  --color-surface-elevated: var(--fc-surface-elevated);
+  --color-surface-muted: var(--fc-surface-muted);
+  --color-canvas: var(--fc-canvas);
+  --color-line: var(--fc-border);
+  --color-line-strong: var(--fc-border-strong);
+  --color-ink: var(--fc-text);
+  --color-ink-muted: var(--fc-text-muted);
+  --color-ink-subtle: var(--fc-text-subtle);
+}
+
+:root {
+  color-scheme: light;
+  --fc-surface: #ffffff;
+  --fc-surface-elevated: #ffffff;
+  --fc-surface-muted: #f8fafc;
+  --fc-canvas: #f4f6fa;
+  --fc-grid-dot: #cbd5e1;
+  --fc-border: #e2e8f0;
+  --fc-border-strong: #cbd5e1;
+  --fc-text: #0f172a;
+  --fc-text-muted: #475569;
+  --fc-text-subtle: #64748b;
+  --fc-edge: #64748b;
+  --fc-edge-selected: #4f46e5;
+  --fc-edge-label-bg: #ffffff;
+  --fc-node-bg: #ffffff;
+  --fc-node-shadow: 0 1px 2px rgba(15, 23, 42, 0.05),
+    0 4px 12px rgba(15, 23, 42, 0.04);
+  --fc-node-shadow-selected: 0 0 0 2px rgba(79, 70, 229, 0.25),
+    0 8px 24px rgba(15, 23, 42, 0.08);
+  --fc-handle-bg: #ffffff;
+  --fc-handle-border: #94a3b8;
+  --fc-minimap-mask: rgba(244, 246, 250, 0.72);
+}
+
+.dark {
+  color-scheme: dark;
+  --fc-surface: #11151d;
+  --fc-surface-elevated: #171c26;
+  --fc-surface-muted: #161b24;
+  --fc-canvas: #0b0e14;
+  --fc-grid-dot: #263042;
+  --fc-border: #222938;
+  --fc-border-strong: #323c52;
+  --fc-text: #f1f5f9;
+  --fc-text-muted: #94a3b8;
+  --fc-text-subtle: #64748b;
+  --fc-edge: #64748b;
+  --fc-edge-selected: #818cf8;
+  --fc-edge-label-bg: #171c26;
+  --fc-node-bg: #151a24;
+  --fc-node-shadow: 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.28);
+  --fc-node-shadow-selected: 0 0 0 2px rgba(99, 102, 241, 0.38),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+  --fc-handle-bg: #1e2534;
+  --fc-handle-border: #64748b;
+  --fc-minimap-mask: rgba(11, 14, 20, 0.74);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--fc-surface);
+  color: var(--fc-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom sleek scrollbars for sidebars */
+.fc-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.fc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.fc-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--fc-border-strong);
+  border-radius: 9999px;
+}
+
+/* React Flow theme integration */
+.react-flow {
+  background-color: var(--fc-canvas);
+}
+
+.react-flow__edge-path {
+  stroke: var(--fc-edge);
+  stroke-width: 1.75;
+  transition: stroke 150ms ease, stroke-width 150ms ease;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:focus .react-flow__edge-path {
+  stroke: var(--fc-edge-selected);
+  stroke-width: 2.25;
+}
+
+.react-flow__edge-textbg {
+  fill: var(--fc-edge-label-bg);
+  stroke: var(--fc-border);
+  stroke-width: 1;
+}
+
+.react-flow__edge-text {
+  fill: var(--fc-text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  background: var(--fc-handle-bg);
+  border: 2px solid var(--fc-handle-border);
+  transition: transform 120ms ease, border-color 120ms ease,
+    background-color 120ms ease, opacity 120ms ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.28);
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+}
+
+.react-flow__handle.valid {
+  border-color: #10b981;
+  background: #10b981;
+  transform: scale(1.3);
+}
+
+.react-flow__handle.invalid {
+  border-color: #f43f5e;
+  background: #f43f5e;
+}
+
+.react-flow__edge-interaction {
+  stroke-width: 18px;
+}
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 6 4;
+  animation: fc-edge-dash 0.8s linear infinite;
+}
+
+@keyframes fc-edge-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.react-flow__node {
+  cursor: grab;
+}
+
+.react-flow__node:active {
+  cursor: grabbing;
+}
+
+.react-flow__node.selected {
+  outline: none;
+}
+
+.react-flow__minimap {
+  background-color: var(--fc-surface-elevated);
+  border: 1px solid var(--fc-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--fc-node-shadow);
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+/* Node helper shadow classes */
+.fc-node-card {
+  background-color: var(--fc-node-bg);
+  box-shadow: var(--fc-node-shadow);
+}
+
+.fc-node-card-selected {
+  box-shadow: var(--fc-node-shadow-selected);
+}
+
+/* Focus ring consistency for accessibility */
+.fc-focus-ring:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Respect user reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

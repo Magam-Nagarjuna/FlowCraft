@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B0E14" />
+  <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.5" fill="#263042" />
+  </pattern>
+  <rect width="1200" height="630" fill="url(#dots)" />
+
+  <!-- Subtle workflow illustration on right -->
+  <g opacity="0.9">
+    <rect x="760" y="130" width="210" height="66" rx="33" fill="#151A24" stroke="#10B981" stroke-width="2.5" />
+    <text x="865" y="170" text-anchor="middle" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="20" font-weight="600">Start Flow</text>
+
+    <path d="M865 196 L865 256" stroke="#64748B" stroke-width="2.5" />
+
+    <rect x="745" y="256" width="240" height="84" rx="14" fill="#151A24" stroke="#6366F1" stroke-width="2.5" />
+    <rect x="745" y="256" width="240" height="6" rx="3" fill="#6366F1" />
+    <text x="865" y="306" text-anchor="middle" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="20" font-weight="600">Validate &amp; Layout</text>
+
+    <path d="M865 340 L865 398" stroke="#64748B" stroke-width="2.5" />
+
+    <polygon points="865,398 965,458 865,518 765,458" fill="#151A24" stroke="#F59E0B" stroke-width="2.5" />
+    <text x="865" y="465" text-anchor="middle" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="18" font-weight="600">Approved?</text>
+
+    <path d="M965 458 L1045 458" stroke="#64748B" stroke-width="2.5" />
+    <rect x="1045" y="425" width="110" height="66" rx="33" fill="#151A24" stroke="#F43F5E" stroke-width="2.5" />
+    <text x="1100" y="465" text-anchor="middle" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="18" font-weight="600">Export</text>
+  </g>
+
+  <!-- Brand & Copy -->
+  <g>
+    <rect x="92" y="185" width="64" height="64" rx="16" fill="#4F46E5" />
+    <rect x="106" y="199" width="16" height="12" rx="4" fill="#FFFFFF" />
+    <rect x="126" y="223" width="16" height="12" rx="4" fill="#C7D2FE" />
+    <path d="M114 211V217C114 220.314 116.686 223 120 223H134" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="134" cy="205" r="6" fill="#A5B4FC" />
+
+    <text x="176" y="232" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="42" font-weight="700">FlowCraft</text>
+    <text x="92" y="316" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="44" font-weight="700">Visual Flowchart &amp;</text>
+    <text x="92" y="370" fill="#818CF8" font-family="Inter, sans-serif" font-size="44" font-weight="700">Workflow Builder</text>
+    <text x="92" y="430" fill="#94A3B8" font-family="Inter, sans-serif" font-size="22">
+      Drag-and-drop editor · Auto-layout · Validation · PNG/SVG/JSON export
+    </text>
+  </g>
+</svg>
